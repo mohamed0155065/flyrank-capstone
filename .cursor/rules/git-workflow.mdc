@@ -1,0 +1,37 @@
+---
+description: Git branching, commits, and safe version-control practices
+alwaysApply: true
+---
+
+# Git Workflow
+
+## Branches
+
+- Branch from the latest default branch (`main` or `master`).
+- Use short, descriptive names: `feat/health-check`, `fix/empty-body`, `docs/readme-setup`.
+- Keep branches focused on one feature or fix; avoid unrelated changes in the same branch.
+
+## Commits
+
+- Follow `conventional-commits` for every commit message.
+- One logical change per commit when possible.
+- Stage only files related to the change; never commit secrets (`.env`, keys, tokens).
+- **Do not create commits unless the user explicitly asks.**
+
+## Before Opening a PR
+
+- Pull or rebase onto the latest default branch to reduce merge conflicts.
+- Ensure tests and lint pass for the changed area.
+- Review the diff for debug code, TODOs, and accidental file changes.
+
+## Prohibited Unless Explicitly Requested
+
+- `git push --force` (especially to `main` / `master`)
+- `git reset --hard`, history rewriting, or `--no-verify` / hook skips
+- Amending commits that are already pushed to a shared remote
+
+## AI Agent Defaults
+
+- Do not push to remote unless the user asks.
+- Do not change git config (user.name, user.email, remotes).
+- Prefer descriptive branch names when creating branches for the user.

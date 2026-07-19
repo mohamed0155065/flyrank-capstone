@@ -1,5 +1,5 @@
 ---
-description: Core project standards for the FlyRank AI-assisted capstone
+description: Core workflow, structure, and quality standards for the FlyRank capstone
 alwaysApply: true
 ---
 
@@ -7,32 +7,46 @@ alwaysApply: true
 
 ## Stack
 
-- **Node.js** for runtime, scripts, and tooling
-- **Git** for version control; commit early and in focused units
-- **Cursor** for AI-assisted development with these project rules
+- **Node.js 20+** — runtime, scripts, and tooling (`package.json` `engines`)
+- **Git** — version control; small, reviewable changes
+- **Cursor** — AI-assisted development guided by `.cursor/rules/`
 
-## Workflow
+## AI-Assisted Workflow
 
-1. Understand the task before editing — read surrounding code and existing conventions.
-2. Keep changes minimal and scoped to the request.
-3. Match existing naming, structure, and patterns in the codebase.
-4. Do not commit secrets (`.env`, API keys, credentials).
-5. Do not create git commits unless explicitly requested.
+1. **Understand first** — read surrounding code and existing conventions before editing.
+2. **Minimal scope** — change only what the task requires; avoid drive-by refactors.
+3. **Match the codebase** — naming, structure, imports, and patterns used nearby.
+4. **Verify** — run relevant scripts (`npm test`, lint) when they exist and apply to your change.
+5. **Document impact** — update docs when setup, scripts, env vars, or structure change (see `documentation-standards`).
+
+Git-specific actions (commit, push, rebase) follow `git-workflow`. Security follows `security`.
 
 ## Code Quality
 
 - Prefer clear, self-documenting code over clever shortcuts.
-- Add comments only for non-obvious business logic or constraints.
+- Comments explain **why**, not **what** — only for non-obvious logic or constraints.
 - Avoid over-engineering: no premature abstractions or unused error handling.
-- Reuse existing utilities and modules before adding new ones.
+- Reuse existing utilities before adding new modules or dependencies.
+- Fail fast with explicit errors at system boundaries (CLI, HTTP, jobs).
 
-## File Organization
+## Performance
 
-- Place source under `src/` when the project grows beyond scaffolding.
-- Place tests alongside or under `test/` / `__tests__/` following existing layout.
-- Keep configuration at the repository root (`package.json`, config files).
+- Make correctness and readability the default; optimize only with evidence (slow path, profiling, or stated requirement).
+- Prefer streaming and pagination for large data; avoid loading unbounded collections into memory.
+- Do not add caching, pooling, or parallelism without a clear benefit.
 
-## Documentation
+## Project Structure
 
-- Update `README.md` when setup steps, scripts, or project structure change.
-- Use Conventional Commits for all commit messages (see `conventional-commits` rule).
+```
+flyrank-capstone/
+├── src/                 # Application source (add as features land)
+├── test/ or __tests__/  # Tests (mirror src/ layout when practical)
+├── .cursor/rules/       # Cursor project rules
+├── .env.example         # Documented env vars (no secrets)
+├── package.json
+└── README.md
+```
+
+- Keep config at the repository root (`package.json`, tool configs).
+- One primary concern per file; split modules when a file mixes unrelated responsibilities.
+- Colocate tests with code or under `test/` / `__tests__/` — follow whichever layout the repo already uses.

@@ -8,8 +8,16 @@ alwaysApply: false
 
 ## Module Style
 
-- Prefer ES modules (`import` / `export`) unless the project uses CommonJS.
-- Use `node:` prefix for built-in modules: `import fs from 'node:fs'`.
+- Use ES modules (`import` / `export`); this project sets `"type": "module"`.
+- Use the `node:` prefix for built-ins: `import fs from 'node:fs'`.
+- Prefer named exports; default export only for a single obvious entry (e.g. CLI main).
+
+## Readability
+
+- Use descriptive names; avoid single-letter variables except short loop indices.
+- Prefer early returns over deep nesting.
+- Keep functions focused; extract helpers when logic branches or exceeds ~40 lines.
+- Order: imports → constants → main logic → exports.
 
 ## Async Code
 
@@ -21,8 +29,8 @@ fetchData();
 const data = await fetchData();
 ```
 
-- Use `async/await` over raw `.then()` chains for readability.
-- Let errors propagate; handle them at boundaries (CLI, HTTP handlers, main).
+- Use `async/await` over raw `.then()` chains.
+- Handle errors at boundaries (CLI, HTTP handlers, job entry points).
 
 ## Error Handling
 
@@ -41,18 +49,28 @@ try {
 }
 ```
 
-## Environment and Config
+- Throw `Error` instances with actionable messages; attach `cause` when wrapping.
+- Do not swallow errors unless the task explicitly requires a fallback.
 
-- Read secrets and config from environment variables, not hardcoded values.
-- Document required variables in `.env.example` (never commit `.env`).
+## Input and Config
+
+- Validate and normalize external input at module boundaries (HTTP, CLI args, file reads).
+- Read config and secrets from environment variables — never hardcode credentials.
+- Document new variables in `.env.example` (see `security` and `documentation-standards`).
 
 ## Dependencies
 
 - Prefer the standard library when sufficient.
-- Add dependencies deliberately; avoid duplicate libraries for the same purpose.
-- Pin or lock versions via `package-lock.json`.
+- Add dependencies deliberately; avoid overlapping libraries for the same job.
+- Commit `package-lock.json`; run `npm audit` after adding or upgrading packages.
+
+## Performance
+
+- Avoid sync filesystem or CPU-heavy work on hot request paths when async alternatives exist.
+- Stream large files instead of reading them entirely into memory.
+- Batch network and database calls when processing collections; avoid N+1 patterns.
 
 ## Scripts
 
-- Expose common tasks in `package.json` scripts (`dev`, `test`, `lint`, `build`).
+- Expose common tasks in `package.json` (`dev`, `test`, `lint`, `build`).
 - Keep entry points thin; delegate logic to modules under `src/`.
