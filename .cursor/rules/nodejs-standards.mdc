@@ -1,0 +1,58 @@
+---
+description: Node.js coding standards for JavaScript and TypeScript files
+globs: "**/*.{js,mjs,cjs,ts,mts,cts}"
+alwaysApply: false
+---
+
+# Node.js Standards
+
+## Module Style
+
+- Prefer ES modules (`import` / `export`) unless the project uses CommonJS.
+- Use `node:` prefix for built-in modules: `import fs from 'node:fs'`.
+
+## Async Code
+
+```javascript
+// ❌ BAD — unhandled promise
+fetchData();
+
+// ✅ GOOD — await with error propagation
+const data = await fetchData();
+```
+
+- Use `async/await` over raw `.then()` chains for readability.
+- Let errors propagate; handle them at boundaries (CLI, HTTP handlers, main).
+
+## Error Handling
+
+```javascript
+// ❌ BAD — silent catch
+try {
+  await save(record);
+} catch (e) {}
+
+// ✅ GOOD — log context and rethrow or return structured error
+try {
+  await save(record);
+} catch (error) {
+  logger.error('Failed to save record', { error });
+  throw error;
+}
+```
+
+## Environment and Config
+
+- Read secrets and config from environment variables, not hardcoded values.
+- Document required variables in `.env.example` (never commit `.env`).
+
+## Dependencies
+
+- Prefer the standard library when sufficient.
+- Add dependencies deliberately; avoid duplicate libraries for the same purpose.
+- Pin or lock versions via `package-lock.json`.
+
+## Scripts
+
+- Expose common tasks in `package.json` scripts (`dev`, `test`, `lint`, `build`).
+- Keep entry points thin; delegate logic to modules under `src/`.

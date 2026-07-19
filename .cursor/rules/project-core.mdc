@@ -1,0 +1,38 @@
+---
+description: Core project standards for the FlyRank AI-assisted capstone
+alwaysApply: true
+---
+
+# FlyRank Capstone — Core Standards
+
+## Stack
+
+- **Node.js** for runtime, scripts, and tooling
+- **Git** for version control; commit early and in focused units
+- **Cursor** for AI-assisted development with these project rules
+
+## Workflow
+
+1. Understand the task before editing — read surrounding code and existing conventions.
+2. Keep changes minimal and scoped to the request.
+3. Match existing naming, structure, and patterns in the codebase.
+4. Do not commit secrets (`.env`, API keys, credentials).
+5. Do not create git commits unless explicitly requested.
+
+## Code Quality
+
+- Prefer clear, self-documenting code over clever shortcuts.
+- Add comments only for non-obvious business logic or constraints.
+- Avoid over-engineering: no premature abstractions or unused error handling.
+- Reuse existing utilities and modules before adding new ones.
+
+## File Organization
+
+- Place source under `src/` when the project grows beyond scaffolding.
+- Place tests alongside or under `test/` / `__tests__/` following existing layout.
+- Keep configuration at the repository root (`package.json`, config files).
+
+## Documentation
+
+- Update `README.md` when setup steps, scripts, or project structure change.
+- Use Conventional Commits for all commit messages (see `conventional-commits` rule).

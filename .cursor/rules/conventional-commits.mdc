@@ -1,0 +1,58 @@
+---
+description: Conventional Commits format for all git commit messages
+alwaysApply: true
+---
+
+# Conventional Commits
+
+All commits in this repository use [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Format
+
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+- **type** — required; lowercase
+- **scope** — optional; noun in parentheses after type (e.g. `feat(api)`)
+- **description** — required; imperative mood, lowercase, no trailing period
+- **body** — optional; explains what and why
+- **footer** — optional; e.g. `BREAKING CHANGE:`, `Refs #123`
+
+## Allowed Types
+
+| Type | When to use |
+|------|-------------|
+| `feat` | New feature |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting, whitespace (no logic change) |
+| `refactor` | Restructure without changing behavior |
+| `perf` | Performance improvement |
+| `test` | Add or update tests |
+| `build` | Build system or external dependencies |
+| `ci` | CI configuration |
+| `chore` | Other maintenance (deps, tooling) |
+| `revert` | Revert a previous commit |
+
+## Examples
+
+```
+feat: add health check endpoint
+fix(parser): reject malformed JSON input
+docs: document environment variables
+chore(deps): bump eslint to v9
+feat!: drop support for Node 18
+
+BREAKING CHANGE: minimum Node version is now 20
+```
+
+## Rules
+
+- One logical change per commit when possible.
+- Do not use vague messages like `update`, `fix stuff`, or `WIP`.
+- Breaking changes: add `!` after type/scope or include a `BREAKING CHANGE:` footer.
