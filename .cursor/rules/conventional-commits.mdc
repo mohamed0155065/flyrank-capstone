@@ -1,0 +1,67 @@
+---
+description: Conventional Commits format for all git commit messages
+alwaysApply: true
+---
+
+# Conventional Commits
+
+All commits use [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Format
+
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+| Part | Rule |
+|------|------|
+| **type** | Required; lowercase (see allowed types) |
+| **scope** | Optional; lowercase noun — area affected (e.g. `api`, `auth`, `deps`) |
+| **description** | Required; imperative mood, lowercase, no trailing period; ~72 chars max |
+| **body** | Optional; wrap at ~72 chars; explain **what** and **why**, not implementation detail |
+| **footer** | Optional; `BREAKING CHANGE:`, `Refs #123`, co-authors |
+
+## Allowed Types
+
+| Type | When to use |
+|------|-------------|
+| `feat` | New user-facing behavior |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting, whitespace (no logic change) |
+| `refactor` | Restructure without behavior change |
+| `perf` | Measurable performance improvement |
+| `test` | Add or update tests |
+| `build` | Build system or external dependencies |
+| `ci` | CI configuration |
+| `chore` | Maintenance, tooling, non-src chores |
+| `revert` | Revert a prior commit |
+
+## Examples
+
+```
+feat: add health check endpoint
+fix(parser): reject malformed JSON input
+docs: document environment variables
+chore(deps): bump eslint to v9
+feat!: drop support for Node 18
+
+BREAKING CHANGE: minimum Node version is now 20
+```
+
+```
+revert: feat: add health check endpoint
+
+Reverts commit abc1234. Endpoint caused duplicate route registration.
+```
+
+## Rules
+
+- One logical change per commit; do not mix unrelated work.
+- Avoid vague subjects: `update`, `fix stuff`, `WIP`, `changes`.
+- Breaking changes: `!` after type/scope (e.g. `feat!:`) or a `BREAKING CHANGE:` footer.
+- Use `revert:` with the header of the commit being reverted when undoing work.

@@ -1,0 +1,40 @@
+---
+description: Documentation requirements for README, env vars, and code comments
+alwaysApply: true
+---
+
+# Documentation Standards
+
+## When to Update Docs
+
+| Change | Update |
+|--------|--------|
+| New or changed setup steps | `README.md` |
+| New npm scripts or commands | `README.md` |
+| New environment variables | `.env.example` and `README.md` (if user-facing) |
+| New top-level directories or layout | `README.md` repository structure |
+| Public API or CLI behavior | JSDoc/TSDoc on exported functions and flags |
+
+Skip doc updates for purely internal refactors with no behavior or setup change.
+
+## README
+
+- Keep setup steps copy-pasteable and verified.
+- State prerequisites (Node version, tools) and how to run tests.
+- Link to rule files for detailed conventions instead of duplicating long tables.
+
+## Code Comments
+
+- Explain **why** and non-obvious constraints — not restatements of the code.
+- Do not leave commented-out code or stale TODOs without an issue reference.
+- Public modules: brief file-level comment only when the purpose is not obvious from the path/name.
+
+## Commit Messages
+
+- User-facing or breaking changes: include context in the commit body when the subject line is not enough.
+- Follow `conventional-commits`; use type `docs` for documentation-only changes.
+
+## API and CLI Docs
+
+- Document parameters, return values, and error cases for exported functions and commands.
+- Include minimal usage examples for non-obvious CLIs or HTTP endpoints.

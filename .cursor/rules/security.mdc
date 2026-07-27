@@ -1,0 +1,36 @@
+---
+description: Security practices for secrets, input, and dependencies
+alwaysApply: true
+---
+
+# Security
+
+## Secrets
+
+- Never commit `.env`, credentials, API keys, tokens, or private keys.
+- Store secrets in environment variables or a secure secret manager — not in source.
+- Add new variables to `.env.example` with placeholder values and short comments; never put real secrets there.
+- Do not log secrets, full auth headers, or PII unless explicitly required and redacted.
+
+## Input and Output
+
+- Treat all external input as untrusted (HTTP bodies, query params, CLI args, uploaded files).
+- Validate types, ranges, and lengths before use; reject invalid input with clear errors.
+- Avoid `eval`, `Function`, and dynamic code execution from user-controlled strings.
+- Encode or sanitize output when generating HTML, shell commands, or SQL (use parameterized queries).
+
+## Dependencies and Supply Chain
+
+- Prefer well-maintained packages; justify new dependencies in the PR or commit body when non-obvious.
+- Keep `package-lock.json` committed; run `npm audit` after dependency changes.
+- Pin major upgrades intentionally; do not bump all deps without a stated reason.
+
+## Authentication and Authorization
+
+- Enforce auth checks at every protected entry point — do not rely on client-side checks alone.
+- Scope API keys and tokens to least privilege; rotate credentials if exposure is suspected.
+
+## AI Agent Defaults
+
+- Refuse to add hardcoded secrets even when the user pastes them; use env vars instead.
+- Flag accidental secret commits and recommend rotation, not just deletion from the diff.

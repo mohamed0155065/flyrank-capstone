@@ -1,0 +1,52 @@
+---
+description: Core workflow, structure, and quality standards for the FlyRank capstone
+alwaysApply: true
+---
+
+# FlyRank Capstone — Core Standards
+
+## Stack
+
+- **Node.js 20+** — runtime, scripts, and tooling (`package.json` `engines`)
+- **Git** — version control; small, reviewable changes
+- **Cursor** — AI-assisted development guided by `.cursor/rules/`
+
+## AI-Assisted Workflow
+
+1. **Understand first** — read surrounding code and existing conventions before editing.
+2. **Minimal scope** — change only what the task requires; avoid drive-by refactors.
+3. **Match the codebase** — naming, structure, imports, and patterns used nearby.
+4. **Verify** — run relevant scripts (`npm test`, lint) when they exist and apply to your change.
+5. **Document impact** — update docs when setup, scripts, env vars, or structure change (see `documentation-standards`).
+
+Git-specific actions (commit, push, rebase) follow `git-workflow`. Security follows `security`.
+
+## Code Quality
+
+- Prefer clear, self-documenting code over clever shortcuts.
+- Comments explain **why**, not **what** — only for non-obvious logic or constraints.
+- Avoid over-engineering: no premature abstractions or unused error handling.
+- Reuse existing utilities before adding new modules or dependencies.
+- Fail fast with explicit errors at system boundaries (CLI, HTTP, jobs).
+
+## Performance
+
+- Make correctness and readability the default; optimize only with evidence (slow path, profiling, or stated requirement).
+- Prefer streaming and pagination for large data; avoid loading unbounded collections into memory.
+- Do not add caching, pooling, or parallelism without a clear benefit.
+
+## Project Structure
+
+```
+flyrank-capstone/
+├── src/                 # Application source (add as features land)
+├── test/ or __tests__/  # Tests (mirror src/ layout when practical)
+├── .cursor/rules/       # Cursor project rules
+├── .env.example         # Documented env vars (no secrets)
+├── package.json
+└── README.md
+```
+
+- Keep config at the repository root (`package.json`, tool configs).
+- One primary concern per file; split modules when a file mixes unrelated responsibilities.
+- Colocate tests with code or under `test/` / `__tests__/` — follow whichever layout the repo already uses.
