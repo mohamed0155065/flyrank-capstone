@@ -1,0 +1,175 @@
+.settings-form {
+  --ink: #0b1f3a;
+  --ink-soft: #4a5a75;
+  --sky: #f4f7fb;
+  --line: #dbe3ee;
+  --altitude: #1c4e9c;
+  --altitude-dark: #123a78;
+  --runway: #f2a93b;
+  --danger: #c8483a;
+
+  max-width: 30rem;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Signature: a rising "flight path" line across the top edge,
+   nodding to FlyRank's ranking-trajectory metaphor. */
+.settings-form::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--altitude) 0%, var(--runway) 100%);
+}
+
+.settings-form__header {
+  margin-bottom: 1.75rem;
+}
+
+.settings-form__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--altitude);
+}
+
+.settings-form__title {
+  margin: 0 0 0.4rem;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.settings-form__subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.settings-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.settings-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.settings-form__field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.settings-form__field input,
+.settings-form__field select {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--sky);
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.settings-form__field input:focus-visible,
+.settings-form__field select:focus-visible {
+  outline: none;
+  border-color: var(--altitude);
+  box-shadow: 0 0 0 3px rgba(28, 78, 156, 0.18);
+}
+
+.settings-form__field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.settings-form__error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.settings-form__error--form {
+  margin-bottom: 1.25rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(200, 72, 58, 0.08);
+  border: 1px solid rgba(200, 72, 58, 0.3);
+  border-radius: 0.45rem;
+}
+
+.settings-form__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
+  cursor: pointer;
+}
+
+.settings-form__toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--altitude);
+}
+
+.settings-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-form__actions button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 0.45rem;
+  background: var(--altitude);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.settings-form__actions button:hover:not(:disabled) {
+  background: var(--altitude-dark);
+}
+
+.settings-form__actions button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.settings-form__actions button:disabled {
+  background: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+@media (max-width: 30rem) {
+  .settings-form {
+    padding: 1.25rem;
+  }
+
+  .settings-form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-form__actions button {
+    transition: none;
+  }
+}
